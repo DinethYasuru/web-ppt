@@ -193,7 +193,7 @@
   .chip-row.compact{gap:9px;}
   .chip-row.compact .chip{padding:7px 15px;font-size:clamp(12.5px,1vw,15px);}
   .chip{display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;font-family:var(--disp);font-weight:600;
-    font-size:clamp(16px,1.35vw,19px);background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.26);
+    font-size:clamp(18px,1.55vw,22px);background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.26);
     backdrop-filter:blur(10px);color:var(--ink);}
 
   /* ==== Cover slide ==== */
@@ -221,24 +221,26 @@
   .cover-credit .bar{width:36px;height:2px;background:var(--amber);flex-shrink:0;}
   .cover-badge img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
 
-  /* ==== T-shape reveal: grow-in bars + a burst + sparkles, all tied to
-     the .shown moment instead of page load ==== */
+  /* ==== T-shape reveal: breadth and depth are each their own step now,
+     so the presenter's clicker controls when each axis grows in — no
+     more auto-cascading on a timer. The burst/sparkle flourish fires
+     when depth (the completion moment) is revealed. ==== */
   .tshape-wrap{position:relative;}
-  .tshape-h{width:0;height:26px;transition:width 1.6s cubic-bezier(.16,.8,.28,1) .15s;}
-  .tshape-wrap.shown .tshape-h{width:min(66vw,520px);}
-  .tshape-v{width:28px;height:0;transition:height 1.6s cubic-bezier(.16,.8,.28,1) 2.75s;}
-  .tshape-wrap.shown .tshape-v{height:clamp(64px,10.5vh,118px);}
+  .tshape-h{width:0;height:26px;transition:width 1.1s cubic-bezier(.16,.8,.28,1) .05s;}
+  .breadth-axis.shown .tshape-h{width:min(66vw,520px);}
+  .tshape-v{width:28px;height:0;transition:height 1.1s cubic-bezier(.16,.8,.28,1) .05s;}
+  .depth-axis.shown .tshape-v{height:clamp(64px,10.5vh,118px);}
   .tshape-burst{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;
     background:radial-gradient(circle,rgba(198,255,61,.55),transparent 70%);
     transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;}
-  .tshape-wrap.shown .tshape-burst{animation:tshapeBurst 1.1s ease-out 2.75s forwards;}
+  .tshape-wrap:has(.depth-axis.shown) .tshape-burst{animation:tshapeBurst 1.1s ease-out forwards;}
   @keyframes tshapeBurst{0%{transform:translate(-50%,-50%) scale(0);opacity:.9;}100%{transform:translate(-50%,-50%) scale(22);opacity:0;}}
   .tshape-wrap::before,.tshape-wrap::after{content:'✨';position:absolute;font-size:clamp(18px,1.8vw,26px);
     opacity:0;pointer-events:none;}
   .tshape-wrap::before{left:20%;top:-8px;}
   .tshape-wrap::after{right:18%;bottom:10px;font-size:clamp(14px,1.4vw,20px);}
-  .tshape-wrap.shown::before{animation:sparklePop .9s ease-out 3s;}
-  .tshape-wrap.shown::after{animation:sparklePop .9s ease-out 3.3s;}
+  .tshape-wrap:has(.depth-axis.shown)::before{animation:sparklePop .9s ease-out .1s;}
+  .tshape-wrap:has(.depth-axis.shown)::after{animation:sparklePop .9s ease-out .4s;}
   @keyframes sparklePop{0%{opacity:0;transform:scale(.4) rotate(-10deg);}
     45%{opacity:1;transform:scale(1.2) rotate(10deg);}100%{opacity:0;transform:scale(.85) rotate(0deg);}}
 
@@ -337,22 +339,22 @@
         <h2 class="step" data-group="pitch">I'm recommending the <span
             style="color:var(--blue);">UOR&nbsp;FOT</span><br>ICT Degree — for
           everyone.</h2>
-        <p class="lead step" data-group="pitch">Not just for the tech-curious. The industry needs
+        <p class="lead step" data-group="pitch" style="font-size:clamp(25px,2.5vw,35px);">Not just for the tech-curious. The industry needs
           these people —
           and the earlier you start building that foundation, the further it
           takes you.</p>
         <div class="grid g3">
           <div class="card step"><div class="tag">Demand</div><div
               class="t">Industry Needs Them</div>
-            <div class="d">Companies are actively short on skilled ICT graduates
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">Companies are actively short on skilled ICT graduates
               — the gap is real, not theoretical.</div></div>
           <div class="card step c-paper"><div class="tag">Foundation</div><div
               class="t">Ruhuna's Faculty of Technology</div>
-            <div class="d">A solid, well-rounded ICT programme that builds both
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">A solid, well-rounded ICT programme that builds both
               fundamentals and practical readiness.</div></div>
           <div class="card step c-wine"><div class="tag">Opportunity</div><div
               class="t">For Everyone</div>
-            <div class="d">You don't need to already be a "tech person" — the
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">You don't need to already be a "tech person" — the
               degree builds that person out of you.</div></div>
         </div>
       </div>
@@ -400,19 +402,19 @@
         <div class="grid g2">
           <div class="card step c-outline"><div class="tag">Core</div><div
               class="t">The Course Content, Obviously</div>
-            <div class="d">The technical foundation everything else in this talk
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">The technical foundation everything else in this talk
               is built on.</div></div>
           <div class="card step"><div class="tag">Growth</div><div
               class="t">Sharper Soft Skills</div>
-            <div class="d">Communication, teamwork, and knowing how to disagree
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">Communication, teamwork, and knowing how to disagree
               productively.</div></div>
           <div class="card step c-wine"><div class="tag">Discipline</div><div
               class="t">Time Management</div>
-            <div class="d">Juggling deadlines, labs, and life — the skill that
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">Juggling deadlines, labs, and life — the skill that
               outlasts any syllabus.</div></div>
           <div class="card step c-paper"><div class="tag">Resilience</div><div
               class="t">Handling Pressure &amp; Setbacks</div>
-            <div class="d">Bugs at 2am, failed demos, redo's — and learning to
+            <div class="d" style="font-size:clamp(19px,1.7vw,24px);">Bugs at 2am, failed demos, redo's — and learning to
               keep going anyway.</div></div>
         </div>
       </div>
@@ -427,20 +429,20 @@
             class="kicker-num">04 /</span> Diving In</div>
         <h2 class="step" data-group="setup">But Let's Jump Into <span
             style="color:var(--teal);">Course Content</span></h2>
-        <p class="lead step" data-group="setup">Here, you'll learn how to design and implement
+        <p class="lead step" data-group="setup" style="font-size:clamp(25px,2.5vw,35px);">Here, you'll learn how to design and implement
           applications —
           not just apps, but software built to <b
             style="color:var(--blue);">industrial standards</b>.</p>
         <div class="grid g3">
           <div class="card step"><div class="num-chip">01</div><div
-              class="t">Design</div><div class="d">Architecture, patterns, and
+              class="t">Design</div><div class="d" style="font-size:clamp(19px,1.7vw,24px);">Architecture, patterns, and
               thinking through a system before writing code.</div></div>
           <div class="card step c-paper"><div class="num-chip">02</div><div
-              class="t">Implementation</div><div class="d">Building it properly
+              class="t">Implementation</div><div class="d" style="font-size:clamp(19px,1.7vw,24px);">Building it properly
               — clean, tested, and maintainable.</div></div>
           <div class="card step c-wine redcard"><span class="redlabel">Industry
               Standards</span><div class="num-chip">03</div><div
-              class="t">Industry Standards</div><div class="d">The difference
+              class="t">Industry Standards</div><div class="d" style="font-size:clamp(19px,1.7vw,24px);">The difference
               between "it works" and "it's ready for production."</div></div>
         </div>
       </div>
@@ -505,35 +507,39 @@
           <div class="card step c-wine" style="padding:clamp(16px,1.6vw,22px);">
             <div class="tag">Market Yourself</div>
             <div class="t" style="font-size:clamp(20px,1.8vw,26px);margin-bottom:6px;">Nobody's hiring "Captain Know-It-All"</div>
-            <div class="d" style="font-size:clamp(15px,1.3vw,18px);">The industry doesn't need a person who claims to know
+            <div class="d" style="font-size:clamp(17px,1.5vw,20px);">The industry doesn't need a person who claims to know
               everything a little.
               It needs someone it can point to a problem and trust.</div>
           </div>
           <div class="card step c-paper" style="padding:clamp(16px,1.6vw,22px);">
             <div class="tag">The Fix</div>
             <div class="t" style="font-size:clamp(20px,1.8vw,26px);margin-bottom:6px;">Go T-Shaped</div>
-            <div class="d" style="font-size:clamp(15px,1.3vw,18px);">Broad enough to talk to anyone on the team. Deep
+            <div class="d" style="font-size:clamp(17px,1.5vw,20px);">Broad enough to talk to anyone on the team. Deep
               enough to be the person they call for one thing.</div>
           </div>
         </div>
-        <div class="step tshape-wrap" style="display:flex;justify-content:center;">
+        <div class="tshape-wrap" style="display:flex;justify-content:center;">
           <div class="tshape-burst"></div>
           <div style="text-align:center;">
-            <div
-              style="font-family:var(--mono);font-size:clamp(12.5px,1.05vw,15px);color:var(--teal);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:10px;">
-              ← Breadth — aware across the whole field →
+            <div class="step breadth-axis" data-group="breadth">
+              <div
+                style="font-family:var(--mono);font-size:clamp(12.5px,1.05vw,15px);color:var(--teal);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:10px;">
+                ← Breadth — aware across the whole field →
+              </div>
+              <div style="display:flex;justify-content:center;">
+                <div class="tshape-h"
+                  style="background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:6px;box-shadow:0 6px 18px rgba(0,229,255,.35);"></div>
+              </div>
             </div>
-            <div style="display:flex;justify-content:center;">
-              <div class="tshape-h"
-                style="background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:6px;box-shadow:0 6px 18px rgba(0,229,255,.35);"></div>
-            </div>
-            <div style="display:flex;justify-content:center;">
-              <div class="tshape-v"
-                style="background:var(--amber);border-radius:0 0 6px 6px;box-shadow:0 6px 18px rgba(255,217,138,.35);"></div>
-            </div>
-            <div
-              style="font-family:var(--mono);font-size:clamp(12.5px,1.05vw,15px);color:var(--amber);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:10px;">
-              ↓ Depth — real expertise in one thing ↓
+            <div class="step depth-axis" data-group="depth">
+              <div style="display:flex;justify-content:center;">
+                <div class="tshape-v"
+                  style="background:var(--amber);border-radius:0 0 6px 6px;box-shadow:0 6px 18px rgba(255,217,138,.35);"></div>
+              </div>
+              <div
+                style="font-family:var(--mono);font-size:clamp(12.5px,1.05vw,15px);color:var(--amber);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:10px;">
+                ↓ Depth — real expertise in one thing ↓
+              </div>
             </div>
           </div>
         </div>
@@ -557,7 +563,7 @@
         <h2 class="step" data-group="setup" style="font-size:clamp(32px,4.4vw,58px);">Employment
           Opportunities Will Be There. <span
             style="color:var(--blue);">But…</span></h2>
-        <p class="lead step" data-group="setup" style="font-size:clamp(17px,1.6vw,22px);">The
+        <p class="lead step" data-group="setup" style="font-size:clamp(19px,1.8vw,25px);">The
           roles, tools, and expectations the industry wants <i>today</i> will
           keep shifting.
           What "job-ready" means will look different four years from now — and
@@ -574,7 +580,7 @@
           <div class="tag">For You, Specifically</div>
           <div class="t" style="font-size:clamp(19px,1.6vw,24px);">You're
             freshers. You have 4 years.</div>
-          <div class="d">That's four years to watch the industry move, adjust
+          <div class="d" style="font-size:clamp(18px,1.6vw,22px);">That's four years to watch the industry move, adjust
             your direction, pick up what's actually
             in demand when you graduate — not what's in demand today. Time is
             your advantage, not a delay.</div>
@@ -594,22 +600,22 @@
         <div class="grid g2">
           <div class="card step" style="padding:clamp(18px,1.7vw,26px);"><div class="tag">Technical</div><div
               class="t" style="font-size:clamp(20px,1.75vw,26px);">Fundamentals That Transfer</div>
-            <div class="d" style="font-size:clamp(16px,1.35vw,19px);">A language/stack you're genuinely solid in, <code
+            <div class="d" style="font-size:clamp(18px,1.55vw,22px);">A language/stack you're genuinely solid in, <code
                 class="path">git</code>, and the ability to pick up new tools
               fast — languages change, fundamentals don't.</div></div>
           <div class="card step c-paper" style="padding:clamp(18px,1.7vw,26px);"><div
               class="tag">Certifications</div><div class="t" style="font-size:clamp(20px,1.75vw,26px);">Depth Beyond the
               Degree</div>
-            <div class="d" style="font-size:clamp(16px,1.35vw,19px);">Cloud (AWS/Azure/GCP), security (CompTIA, CEH) —
+            <div class="d" style="font-size:clamp(18px,1.55vw,22px);">Cloud (AWS/Azure/GCP), security (CompTIA, CEH) —
               signals you went further than the syllabus required.</div></div>
           <div class="card step c-wine" style="padding:clamp(18px,1.7vw,26px);"><div class="tag">Professional</div><div
               class="t" style="font-size:clamp(20px,1.75vw,26px);">The Soft Skills That Aren't Soft</div>
-            <div class="d" style="font-size:clamp(16px,1.35vw,19px);">Communication, teamwork, time management — the
+            <div class="d" style="font-size:clamp(18px,1.55vw,22px);">Communication, teamwork, time management — the
               difference between a good engineer and one people want to work
               with.</div></div>
           <div class="card step c-outline" style="padding:clamp(18px,1.7vw,26px);"><div class="tag">Proof</div><div
               class="t" style="font-size:clamp(20px,1.75vw,26px);">Something They Can Actually See</div>
-            <div class="d" style="font-size:clamp(16px,1.35vw,19px);">A GitHub, a portfolio, a finished side project —
+            <div class="d" style="font-size:clamp(18px,1.55vw,22px);">A GitHub, a portfolio, a finished side project —
               proof beats a grade every time.</div></div>
         </div>
       </div>
@@ -692,8 +698,14 @@ function goToSlide(newIdx){
   slides[idx].classList.remove('active');
   idx = (newIdx + slides.length) % slides.length;
   const el = slides[idx];
-  el.classList.add('active');
+  // Reset steps and force the browser to commit this hidden frame BEFORE
+  // adding 'active'. Without the forced reflow, a slide that's been shown
+  // before can transition from its stale last-rendered opacity instead of
+  // the fresh hidden state, which looks like a flash of full content that
+  // then disappears right as the real transition starts.
   resetSlideSteps(el, false);
+  void el.offsetHeight;
+  el.classList.add('active');
   updateRail();
 }
 
