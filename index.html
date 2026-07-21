@@ -50,14 +50,19 @@
     50%{transform:translate(22px,-18px) scale(1.06);}
   }
 
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.42) 100%);}
+
+  body.idle{cursor:none;}
+
   .slide{
     position:fixed;inset:0;color:var(--ink);background:transparent;
     display:flex;flex-direction:column;
     padding:clamp(96px,12vh,132px) clamp(40px,6vw,110px) clamp(60px,8vh,84px);
-    opacity:0;z-index:2;pointer-events:none;visibility:hidden;
-    transition:opacity .28s ease;
+    opacity:0;transform:scale(1.035);z-index:2;pointer-events:none;visibility:hidden;
+    transition:opacity .5s cubic-bezier(.16,.8,.28,1), transform .6s cubic-bezier(.16,.8,.28,1);
   }
-  .slide.active{opacity:1;z-index:2;pointer-events:auto;visibility:visible;}
+  .slide.active{opacity:1;transform:scale(1);z-index:2;pointer-events:auto;visibility:visible;}
   .slide > *{position:relative;z-index:1;}
   .content{max-width:min(1400px,94vw);width:100%;margin:0 auto;align-self:center;display:flex;flex-direction:column;gap:clamp(14px,2.1vh,22px);}
 
@@ -198,7 +203,8 @@
   </head>
   <body>
     <div class="mesh"><span></span><span></span><span></span></div>
-    <div class="nav-hint">← → to navigate</div>
+    <div class="vignette"></div>
+    <div class="nav-hint">← → navigate · F fullscreen</div>
     <div class="step-hint">SPACE / → reveal next</div>
     <div class="rail" id="globalRail"></div>
 
@@ -626,10 +632,30 @@ function retreat(){
   }
 }
 
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen().catch(()=>{});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
 document.addEventListener('keydown', e=>{
   if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); advance(); }
   if(e.key==='ArrowLeft'){ e.preventDefault(); retreat(); }
+  if(e.key==='f' || e.key==='F'){ e.preventDefault(); toggleFullscreen(); }
 });
+
+// Presenting in fullscreen shouldn't leave a cursor idling on screen.
+let idleTimer = null;
+function markActive(){
+  document.body.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(()=>document.body.classList.add('idle'), 2600);
+}
+document.addEventListener('mousemove', markActive);
+document.addEventListener('keydown', markActive);
+markActive();
 
 let touchX = null;
 document.addEventListener('touchstart', e=>{ touchX = e.touches[0].clientX; });
