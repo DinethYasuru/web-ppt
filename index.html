@@ -77,10 +77,18 @@
 
   .eyebrow{font-family:var(--mono);font-size:clamp(16px,1.5vw,21px);letter-spacing:.2em;text-transform:uppercase;
     margin-bottom:0;display:flex;align-items:center;gap:14px;font-weight:700;color:var(--teal);}
-  .eyebrow .line{width:48px;height:3px;background:var(--amber);opacity:.9;}
+  .eyebrow .line{width:48px;height:3px;background:var(--amber);opacity:.9;
+    animation:linePulse 2.4s ease-in-out infinite;}
+  @keyframes linePulse{0%,100%{width:48px;opacity:.75;}50%{width:66px;opacity:1;}}
   .kicker-num{color:var(--sub);}
 
-  h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,8.4vw,118px);line-height:1.0;letter-spacing:-.018em;color:var(--ink);}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,8.4vw,118px);line-height:1.0;letter-spacing:-.018em;
+    background:linear-gradient(120deg,var(--ink) 30%,var(--teal) 48%,var(--ink) 66%);
+    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:heroShimmer 6s linear infinite;}
+  @keyframes heroShimmer{0%{background-position:200% center;}100%{background-position:-200% center;}}
+  .photo-bob{animation:photoBob 4.5s ease-in-out infinite;}
+  @keyframes photoBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
   h2{font-family:var(--disp);font-weight:700;font-size:clamp(46px,6.2vw,86px);line-height:1.04;margin-bottom:0;color:var(--ink);}
   p.lead{font-size:clamp(23px,2.3vw,32px);color:var(--sub);max-width:58ch;line-height:1.48;margin-top:0;font-weight:500;}
   .name-sub{font-family:var(--mono);font-size:clamp(18px,1.65vw,23px);color:var(--sub);letter-spacing:.03em;}
@@ -130,12 +138,14 @@
 
   .split{display:grid;grid-template-columns:auto 1fr;gap:clamp(34px,4.4vw,68px);align-items:center;}
 
-  .step{opacity:0;transform:translateY(34px);
+  .step{opacity:0;transform:translateY(34px) scale(.96);
     transition:opacity .5s cubic-bezier(.16,.8,.28,1), transform .5s cubic-bezier(.16,.8,.28,1);
     will-change:opacity,transform;}
-  .step.shown{opacity:1;transform:translateY(0);}
+  .step.shown{opacity:1;transform:translateY(0) scale(1);}
   .photo-frame.step{transform:translateY(22px) scale(.86);}
   .photo-frame.step.shown{transform:translateY(0) scale(1);}
+
+  .compact-list li{margin-bottom:12px !important;}
 
   .nav-hint{position:fixed;top:26px;right:30px;font-family:var(--mono);font-size:clamp(12px,.95vw,14px);
     z-index:80;color:var(--sub);}
@@ -172,7 +182,9 @@
   @keyframes chipBounce{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-4px) rotate(-3deg);}}
 
   .underline-pop{text-decoration:underline;text-decoration-color:var(--amber);
-    text-decoration-thickness:5px;text-underline-offset:8px;color:var(--teal);}
+    text-decoration-thickness:5px;text-underline-offset:8px;color:var(--teal);
+    animation:underlineGlow 2.2s ease-in-out infinite;}
+  @keyframes underlineGlow{0%,100%{text-shadow:0 0 0 rgba(198,255,61,0);}50%{text-shadow:0 0 16px rgba(198,255,61,.55);}}
 
   code.path{font-family:var(--mono);font-size:.9em;background:var(--teal-light);color:var(--teal);padding:2px 7px;border-radius:5px;}
 
@@ -192,26 +204,26 @@
 
     <!-- SLIDE 1: Self Intro -->
     <div class="slide active" id="s0">
-      <div class="content">
+      <div class="content" style="gap:clamp(10px,1.6vh,18px);">
         <div class="eyebrow step"><span class="line"></span><span
             class="kicker-num">00 /</span> Welcome</div>
-        <div class="split">
-          <div class="photo-frame step">
-            <div style="font-family:var(--disp);font-weight:700;font-size:clamp(48px,4.5vw,64px);color:var(--teal);">YA</div>
-          </div>
+        <div class="split" style="gap:clamp(24px,3.4vw,52px);">
+          <div class="photo-frame step"
+            style="width:clamp(150px,14vw,210px);height:clamp(150px,14vw,210px);">
+            <div class="photo-bob" style="font-family:var(--disp);font-weight:700;font-size:clamp(40px,3.8vw,56px);color:var(--teal);">YA</div>
           </div>
           <div
-            style="display:flex;flex-direction:column;gap:clamp(16px,2.2vh,22px);">
-            <h1 class="step">Yasuru Amarasinghe</h1>
-            <p class="name-sub step" style="margin-top:-8px;">From Colombo</p>
-            <ul class="plain step" style="margin-bottom:0;">
+            style="display:flex;flex-direction:column;gap:clamp(10px,1.5vh,16px);">
+            <h1 class="step" style="font-size:clamp(42px,6vw,88px);">Yasuru Amarasinghe</h1>
+            <p class="name-sub step" style="margin-top:-6px;">From Colombo</p>
+            <ul class="plain step compact-list" style="margin-bottom:0;">
               <li><b>Lead Software Engineer</b> at IFS R&amp;D
                 International</li>
               <li><b>Learning Product Manager</b> — makes the final call on
                 training materials for IFS Mobile Applications</li>
               <li><b>Visiting Lecturer</b> at the University of Colombo</li>
             </ul>
-            <div class="highlight-line step"><span class="dot"></span>Still,
+            <div class="highlight-line step" style="font-size:clamp(20px,2.1vw,28px);"><span class="dot"></span>Still,
               every Saturday — Matara, for American Corner's educational
               programs.</div>
           </div>
