@@ -250,19 +250,13 @@
   .mega-line i{font-style:italic;font-weight:500;-webkit-text-fill-color:var(--sub);color:var(--sub);}
 
   /* ==== "The UOR FOT BICT Degree" — the real punchline, bigger than the
-     setup line above it, words landing one at a time with a gap ==== */
-  .focus-line{font-family:var(--disp);font-weight:800;font-size:clamp(38px,5.4vw,96px);
-    line-height:1.05;color:var(--teal);text-decoration:underline;text-decoration-color:var(--amber);
-    text-decoration-thickness:6px;text-underline-offset:12px;
-    animation:underlineGlow 2.2s ease-in-out infinite;}
-  .focus-line .w{display:inline-block;opacity:0;transform:translateY(18px) scale(.92);
-    transition:opacity .55s ease,transform .55s ease;}
-  .focus-line.shown .w{opacity:1;transform:translateY(0) scale(1);}
-  .focus-line.shown .w:nth-child(1){transition-delay:0s;}
-  .focus-line.shown .w:nth-child(2){transition-delay:.4s;}
-  .focus-line.shown .w:nth-child(3){transition-delay:.8s;}
-  .focus-line.shown .w:nth-child(4){transition-delay:1.2s;}
-  .focus-line.shown .w:nth-child(5){transition-delay:1.6s;}
+     setup line above it. Each word is its own .step, so it lands on its
+     own clicker press instead of an automatic timed cascade. ==== */
+  .focus-line{display:flex;flex-wrap:wrap;column-gap:.32em;row-gap:.05em;
+    font-family:var(--disp);font-weight:800;font-size:clamp(38px,5.4vw,96px);
+    line-height:1.05;animation:underlineGlow 2.2s ease-in-out infinite;}
+  .focus-line .w{display:inline-block;color:var(--teal);text-decoration:underline;
+    text-decoration-color:var(--amber);text-decoration-thickness:6px;text-underline-offset:12px;}
 </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -467,9 +461,9 @@
           from
           one specific thing.</p>
         <div class="mega-line step">Not just <i>"a degree."</i></div>
-        <div class="focus-line step" style="margin-top:8px;"><span class="w">The</span> <span
-            class="w">UOR</span> <span class="w">FOT</span> <span class="w">BICT</span> <span
-            class="w">Degree.</span></div>
+        <div class="focus-line" style="margin-top:8px;"><span class="w step">The</span> <span
+            class="w step">UOR</span> <span class="w step">FOT</span> <span class="w step">BICT</span> <span
+            class="w step">Degree.</span></div>
       </div>
       <div class="foot"><span class="brand">UOR - FOT - ICT</span><span>05 ·
           Why This Degree, Specifically</span></div>
