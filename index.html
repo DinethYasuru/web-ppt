@@ -793,11 +793,19 @@ function toggleFullscreen(){
 }
 
 // Nav hints are setup scaffolding, not something the audience should read
-// off the screen — hide them the moment fullscreen (real presenting) starts,
-// regardless of whether it was toggled by our F key or the browser's own UI.
-document.addEventListener('fullscreenchange', () => {
-  document.body.classList.toggle('fs-mode', !!document.fullscreenElement);
-});
+// off the screen — hide them the moment fullscreen (real presenting) starts.
+// The Fullscreen API's fullscreenchange only fires for requestFullscreen()
+// (our F key). Pressing F11 or using the browser's own "Enter Full Screen"
+// resizes the window instead, without ever touching that API — so we also
+// compare window size to screen size on resize to catch that case too.
+function updateFsMode(){
+  const apiFullscreen = !!document.fullscreenElement;
+  const windowFillsScreen = window.innerWidth >= screen.width && window.innerHeight >= screen.height;
+  document.body.classList.toggle('fs-mode', apiFullscreen || windowFillsScreen);
+}
+document.addEventListener('fullscreenchange', updateFsMode);
+window.addEventListener('resize', updateFsMode);
+updateFsMode();
 
 // Presenter remotes ("clicker"/laser-pointer pens) don't all send the same
 // keys — most send PageUp/PageDown, some send Up/Down arrows, some send
