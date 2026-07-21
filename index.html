@@ -152,6 +152,8 @@
     z-index:80;color:var(--sub);}
   .step-hint{position:fixed;bottom:clamp(28px,4vh,42px);left:50%;transform:translateX(-50%) translateY(-18px);
     font-family:var(--mono);font-size:12px;z-index:80;color:var(--sub);opacity:.6;letter-spacing:.06em;}
+  /* Nav hints are for setting up the deck — hide them once presenting fullscreen. */
+  body.fs-mode .nav-hint, body.fs-mode .step-hint{display:none;}
 
   .grid{display:grid;gap:clamp(18px,1.8vw,24px);align-items:stretch;}
   .g3{grid-template-columns:repeat(3,1fr);}
@@ -789,6 +791,13 @@ function toggleFullscreen(){
     document.exitFullscreen();
   }
 }
+
+// Nav hints are setup scaffolding, not something the audience should read
+// off the screen — hide them the moment fullscreen (real presenting) starts,
+// regardless of whether it was toggled by our F key or the browser's own UI.
+document.addEventListener('fullscreenchange', () => {
+  document.body.classList.toggle('fs-mode', !!document.fullscreenElement);
+});
 
 // Presenter remotes ("clicker"/laser-pointer pens) don't all send the same
 // keys — most send PageUp/PageDown, some send Up/Down arrows, some send
