@@ -640,10 +640,17 @@ function toggleFullscreen(){
   }
 }
 
+// Presenter remotes ("clicker"/laser-pointer pens) don't all send the same
+// keys — most send PageUp/PageDown, some send Up/Down arrows, some send
+// Enter/Backspace for next/previous. Accept all of them alongside the
+// keyboard's own Left/Right/Space so any remote just works.
+const ADVANCE_KEYS = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'];
+const RETREAT_KEYS = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+
 document.addEventListener('keydown', e=>{
-  if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); advance(); }
-  if(e.key==='ArrowLeft'){ e.preventDefault(); retreat(); }
-  if(e.key==='f' || e.key==='F'){ e.preventDefault(); toggleFullscreen(); }
+  if(ADVANCE_KEYS.includes(e.key)){ e.preventDefault(); advance(); }
+  else if(RETREAT_KEYS.includes(e.key)){ e.preventDefault(); retreat(); }
+  else if(e.key==='f' || e.key==='F'){ e.preventDefault(); toggleFullscreen(); }
 });
 
 // Presenting in fullscreen shouldn't leave a cursor idling on screen.
