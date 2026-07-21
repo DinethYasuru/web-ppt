@@ -259,6 +259,14 @@
     line-height:1.05;animation:underlineGlow 2.2s ease-in-out infinite;}
   .focus-line .w{display:inline-block;color:var(--teal);text-decoration:underline;
     text-decoration-color:var(--amber);text-decoration-thickness:6px;text-underline-offset:12px;}
+
+  /* ==== closing-slide finale — the talk's actual last beat ==== */
+  .finale-line{display:flex;align-items:center;gap:14px;margin-top:4px;
+    font-family:var(--disp);font-weight:700;font-size:clamp(21px,2.2vw,30px);color:var(--teal);}
+  .finale-line.shown{animation:finaleGlow 2.4s ease-in-out infinite;}
+  @keyframes finaleGlow{0%,100%{text-shadow:0 0 0 rgba(198,255,61,0);}50%{text-shadow:0 0 22px rgba(198,255,61,.5);}}
+  .finale-line .spark{display:inline-block;font-size:clamp(20px,2vw,28px);
+    animation:sway 2.6s ease-in-out infinite;}
 </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,7 +280,7 @@
   <body>
     <div class="mesh"><span></span><span></span><span></span></div>
     <div class="vignette"></div>
-    <div class="nav-hint">← → navigate · F fullscreen</div>
+    <div class="nav-hint">← → navigate · F fullscreen · <span id="slideCounter"></span></div>
     <div class="step-hint">SPACE / → reveal next</div>
     <div class="rail" id="globalRail"></div>
 
@@ -625,24 +633,26 @@
 
     <!-- SLIDE 11: Advice on career planning & personal development -->
     <div class="slide" id="s10">
-      <div class="content">
+      <div class="content" style="gap:clamp(8px,1.3vh,14px);">
         <div class="eyebrow step" data-group="setup"><span class="line"></span><span
             class="kicker-num">10 /</span> Closing Thought</div>
-        <h2 class="step" data-group="setup">Advice on Career Planning &amp; <span
+        <h2 class="step" data-group="setup" style="font-size:clamp(36px,4.8vw,64px);">Advice on Career Planning &amp; <span
             style="color:var(--blue);">Personal Development</span></h2>
-        <ul class="plain">
-          <li class="step"><b>Start early —</b> don't wait for final year to think about
+        <ul class="plain compact-list" style="margin-bottom:0;">
+          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Start early —</b> don't wait for final year to think about
             direction; every module is a data point about what you enjoy.</li>
-          <li class="step"><b>Build in public —</b> side projects and open-source
+          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Build in public —</b> side projects and open-source
             contributions compound over time and speak louder than a CV
             line.</li>
-          <li class="step"><b>Network deliberately —</b> seniors, lecturers, and alumni open
+          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Network deliberately —</b> seniors, lecturers, and alumni open
             doors applications alone won't.</li>
-          <li class="step"><b>Keep learning —</b> treat continuous learning as part of the
+          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Keep learning —</b> treat continuous learning as part of the
             job, not an extra.</li>
-          <li class="step"><b>Reflect often —</b> revisit your goals every semester; plans
+          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Reflect often —</b> revisit your goals every semester; plans
             should adapt as you learn more about yourself.</li>
         </ul>
+        <div class="finale-line step"><span class="spark">✨</span> Thank you — happy to
+          take questions. <span class="spark">✨</span></div>
       </div>
       <div class="foot"><span class="brand">UOR - FOT - ICT</span><span>10 ·
           Career Planning &amp; Development</span></div>
@@ -662,12 +672,14 @@ for(let i=1;i<N;i++){
   node.style.left = (i / N * 100) + '%';
   rail.appendChild(node);
 }
+const slideCounter = document.getElementById('slideCounter');
 function updateRail(){
   rail.style.setProperty('--i', idx+1);
   Array.from(rail.querySelectorAll('.node')).forEach((n,i)=>{
     n.classList.toggle('done', i < idx);
     n.classList.toggle('now', i === idx);
   });
+  slideCounter.textContent = `${idx+1} / ${N}`;
 }
 
 // Consecutive .step elements sharing a data-group reveal together as one
