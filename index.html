@@ -261,12 +261,25 @@
     text-decoration-color:var(--amber);text-decoration-thickness:6px;text-underline-offset:12px;}
 
   /* ==== closing-slide finale — the talk's actual last beat ==== */
-  .finale-line{display:flex;align-items:center;gap:14px;margin-top:4px;
-    font-family:var(--disp);font-weight:700;font-size:clamp(21px,2.2vw,30px);color:var(--teal);}
+  .finale-line{display:flex;align-items:center;gap:16px;margin-top:6px;
+    font-family:var(--disp);font-weight:700;font-size:clamp(26px,3vw,42px);color:var(--teal);}
   .finale-line.shown{animation:finaleGlow 2.4s ease-in-out infinite;}
   @keyframes finaleGlow{0%,100%{text-shadow:0 0 0 rgba(198,255,61,0);}50%{text-shadow:0 0 22px rgba(198,255,61,.5);}}
-  .finale-line .spark{display:inline-block;font-size:clamp(20px,2vw,28px);
+  .finale-line .spark{display:inline-block;font-size:clamp(24px,2.4vw,34px);
     animation:sway 2.6s ease-in-out infinite;}
+
+  /* ==== connect slide — QR code to LinkedIn ==== */
+  .qr-card{position:relative;width:clamp(190px,17vw,250px);height:clamp(190px,17vw,250px);
+    border-radius:22px;background:#fff;padding:16px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 16px 40px rgba(0,0,0,.5);flex-shrink:0;}
+  .qr-card img{width:100%;height:100%;object-fit:contain;border-radius:6px;}
+  .qr-card::before{content:'';position:absolute;inset:-7px;border-radius:26px;
+    border:2px solid rgba(198,255,61,.55);animation:badgeGlow 3.2s ease-in-out infinite;}
+  .qr-card .scan-tag{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+    background:var(--teal);color:#04121F;font-family:var(--mono);font-size:clamp(11.5px,.95vw,13.5px);
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;
+    box-shadow:0 4px 14px rgba(198,255,61,.45);white-space:nowrap;
+    animation:tagPulse 2.6s ease-in-out infinite;}
 </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -633,29 +646,55 @@
 
     <!-- SLIDE 11: Advice on career planning & personal development -->
     <div class="slide" id="s10">
-      <div class="content" style="gap:clamp(8px,1.3vh,14px);">
+      <div class="content">
         <div class="eyebrow step" data-group="setup"><span class="line"></span><span
             class="kicker-num">10 /</span> Closing Thought</div>
-        <h2 class="step" data-group="setup" style="font-size:clamp(36px,4.8vw,64px);">Advice on Career Planning &amp; <span
+        <h2 class="step" data-group="setup">Advice on Career Planning &amp; <span
             style="color:var(--blue);">Personal Development</span></h2>
-        <ul class="plain compact-list" style="margin-bottom:0;">
-          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Start early —</b> don't wait for final year to think about
+        <ul class="plain">
+          <li class="step"><b>Start early —</b> don't wait for final year to think about
             direction; every module is a data point about what you enjoy.</li>
-          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Build in public —</b> side projects and open-source
+          <li class="step"><b>Build in public —</b> side projects and open-source
             contributions compound over time and speak louder than a CV
             line.</li>
-          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Network deliberately —</b> seniors, lecturers, and alumni open
+          <li class="step"><b>Network deliberately —</b> seniors, lecturers, and alumni open
             doors applications alone won't.</li>
-          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Keep learning —</b> treat continuous learning as part of the
+          <li class="step"><b>Keep learning —</b> treat continuous learning as part of the
             job, not an extra.</li>
-          <li class="step" style="font-size:clamp(19px,1.7vw,24px);"><b>Reflect often —</b> revisit your goals every semester; plans
+          <li class="step"><b>Reflect often —</b> revisit your goals every semester; plans
             should adapt as you learn more about yourself.</li>
         </ul>
-        <div class="finale-line step"><span class="spark">✨</span> Thank you — happy to
-          take questions. <span class="spark">✨</span></div>
       </div>
       <div class="foot"><span class="brand">UOR - FOT - ICT</span><span>10 ·
           Career Planning &amp; Development</span></div>
+    </div>
+
+    <!-- SLIDE 12: Connect / LinkedIn -->
+    <div class="slide" id="s11">
+      <div class="content">
+        <div class="eyebrow step" data-group="connect"><span class="line"></span><span
+            class="kicker-num">11 /</span> Let's Stay In Touch</div>
+        <div class="split" style="gap:clamp(28px,3.6vw,56px);">
+          <div class="qr-card step">
+            <img src="data:image/png;base64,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"
+              alt="QR code linking to Yasuru Amarasinghe's LinkedIn profile">
+            <span class="scan-tag">Scan me</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:clamp(14px,2vh,20px);">
+            <h2 class="step" data-group="connect">Let's Stay <span style="color:var(--teal);">Connected</span></h2>
+            <p class="lead step" data-group="connect">Questions after today, internship leads, or just want to
+              talk ICT careers — scan the code or find me on LinkedIn.</p>
+            <div class="cover-credit step" data-group="connect" style="font-size:clamp(16px,1.4vw,20px);">
+              <span class="bar"></span>
+              linkedin.com/in/yasuruamarasinghe
+            </div>
+            <div class="finale-line step"><span class="spark">✨</span> Thanks for having
+              me. <span class="spark">✨</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span class="brand">UOR - FOT - ICT</span><span>11 ·
+          Let's Connect</span></div>
     </div>
 
     <script>
